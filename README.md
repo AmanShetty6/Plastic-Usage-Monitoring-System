@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="src/main/webapp/images/eco_pulse_hero.png" alt="Plastic Usage Monitoring System" width="100%" />
+  <img src="assets/plastic-usage-banner.svg" alt="Plastic Usage Monitoring System" width="100%" />
 
   <h1>Plastic Usage Monitoring System</h1>
   <p><strong>Measure your footprint. Make mindful choices. Build a cleaner tomorrow.</strong></p>
