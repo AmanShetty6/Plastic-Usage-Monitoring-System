@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plastic Usage Monitoring System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #1a202c;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0b4d34;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1a202c;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #1a202c;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: color 0.2s;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .nav-links a:hover {
+            color: #008a54;
+        }
+
+        .nav-links a.active {
+            color: #0b4d34;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #0b4d34;
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            border-radius: 99px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-btn-outline {
+            color: #0b4d34;
+            border: 1px solid #cbd5e1;
+            background-color: transparent;
+        }
+
+        .nav-btn-outline:hover {
+            background-color: #f7fafc;
+            border-color: #cbd5e1;
+        }
+
+        .nav-btn-solid {
+            background-color: #0b4d34;
+            color: #ffffff;
+            border: none;
+        }
+
+        .nav-btn-solid:hover {
+            background-color: #083c28;
+            box-shadow: 0 4px 12px rgba(11, 77, 52, 0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: calc(90vh - 80px);
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: right center;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(to right, #ffffff 0%, #ffffff 45%, rgba(255, 255, 255, 0) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 80px 40px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-content-inner {
+            max-width: 580px;
+        }
+
+        .hero-content h2 {
+            font-size: clamp(2.8rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        
+        .hero-content h2 .text-green {
+            color: #0b4d34;
+        }
+        
+        .hero-content h2 .text-dark {
+            color: #1a202c;
+            font-weight: 500;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            color: #4a5568;
+            margin-bottom: 36px;
+            line-height: 1.7;
+            max-width: 480px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #0b4d34;
+            color: #ffffff;
+            border: 1px solid #0b4d34;
+        }
+
+        .btn-primary:hover {
+            background-color: #083c28;
+            border-color: #083c28;
+            box-shadow: 0 4px 14px rgba(11, 77, 52, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #ffffff;
+            color: #008a54;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f7fafc;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #ffffff;
+            padding: 80px 40px;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .about-header .section-tagline {
+            color: #008a54;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .about-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .about-header p {
+            font-size: 1.05rem;
+            color: #4a5568;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Bottom Row Grid */
+        .about-details {
+            display: grid;
+            grid-template-columns: 3fr 1.2fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        /* Left side columns */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background-color: #ffffff;
+            border-radius: 16px;
+        }
+
+        .detail-col {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+
+        .detail-col:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20px;
+            bottom: 20px;
+            width: 1px;
+            background-color: #e2e8f0;
+        }
+
+        .detail-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background-color: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-col h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #1a202c;
+        }
+
+        .detail-col p {
+            font-size: 0.85rem;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Right side green card */
+        .impact-card {
+            background-color: #f0f8f1;
+            border-radius: 16px;
+            padding: 30px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .impact-img {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .impact-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .impact-text {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .impact-stat {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0b4d34;
+            line-height: 1;
+        }
+
+        .impact-desc {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a202c;
+            line-height: 1.4;
+        }
+
+        .impact-cta {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #008a54;
+            margin-top: 4px;
+        }
+
+        /* Bottom Banner Bar */
+        .bottom-banner {
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            padding: 0 40px;
+        }
+
+        .banner-inner {
+            background-color: #0b4d34;
+            border-radius: 12px;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(11, 77, 52, 0.15);
+        }
+
+        .banner-message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .banner-btn {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1.5px solid #ffffff;
+            padding: 8px 24px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .banner-btn:hover {
+            background-color: #ffffff;
+            color: #0b4d34;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 0 20px;
+            }
+            .hero-bg {
+                width: 100%;
+                opacity: 0.2;
+            }
+            .hero-bg::before {
+                display: none;
+            }
+            .hero-content {
+                padding: 40px 20px;
+                text-align: center;
+            }
+            .hero-content-inner {
+                margin: 0 auto;
+            }
+            .cta-buttons {
+                justify-content: center;
+            }
+            .hero-content p {
+                margin: 0 auto 36px;
+            }
+            .about-details {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .detail-col::after {
+                display: none !important;
+            }
+            .bottom-banner {
+                padding: 0 20px;
+                margin-bottom: 40px;
+            }
+        }
+
+        /* Features Section */
+        .features {
+            background-color: #f8fafc;
+            padding: 80px 40px;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #e8f5e9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 16px;
+        }
+
+        .feature-card p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: #ffffff;
+            padding: 80px 40px;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: #0b4d34;
+            padding: 60px;
+            border-radius: 24px;
+            color: #ffffff;
+            box-shadow: 0 20px 40px rgba(11, 77, 52, 0.15);
+        }
+
+        .contact-container h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .contact-container p {
+            color: #e2e8f0;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #0b4d34;
+            font-weight: 700;
+            padding: 16px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: #f8fafc;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            .banner-inner {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-container {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" fill="#008a54"/>
+                        <path d="M12 6C11.4 6 11 6.4 11 7V8H13V7C13 6.4 12.6 6 12 6ZM10 9C9.4 9 9 9.4 9 10V16C9 16.6 9.4 17 10 17H14C14.6 17 15 16.6 15 16V10C15 9.4 14.6 9 14 9H10Z" fill="white"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>PLASTIC USAGE</h1>
+                    <p>MONITORING SYSTEM</p>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="login" class="nav-btn nav-btn-outline">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Login
+                </a>
+                <a href="register" class="nav-btn nav-btn-outline">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <line x1="20" y1="8" x2="20" y2="14"/>
+                        <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                    Register
+                </a>
+                <a href="admin-login" class="nav-btn nav-btn-solid">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    Admin Login
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="images/plastic_recycling.png" alt="Recycling bin full of plastic bottles" onerror="this.src='images/hero_plastic_green.png'">
+        </div>
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <h2><span class="text-green">PLASTIC USAGE</span><br><span class="text-dark">MONITORING SYSTEM</span></h2>
+                <p>Monitor, analyze and reduce plastic usage for a cleaner and sustainable future. Together, let's build a plastic-smart environment.</p>
+                <div class="cta-buttons">
+                    <a href="#about" class="btn btn-primary">
+                        Learn More
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="white">
+                            <path d="M17 5.98c-3.14.36-5.8 2.37-6.9 5.37-1.12-2.9-3.76-4.9-6.9-5.26-1.57-.18-3.04.4-4.14 1.54C-.03 8.71-.35 10.23.36 11.85c1.62 3.65 4.35 6.74 7.64 8.79l3 1.88 3-1.88c3.29-2.05 6.02-5.14 7.64-8.79.7-1.62.38-3.14-.72-4.22-1.1-1.14-2.57-1.72-4.14-1.54L17 5.98z"/>
+                        </svg>
+                    </a>
+                    <a href="register" class="btn btn-secondary">
+                        Get Started
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="#008a54">
+                            <path d="M4 20h16v2H4zM6 14h4v6H6z" fill="#008a54"/>
+                            <path d="M14 10h4v10h-4z" fill="#008a54"/>
+                            <path d="M10 4h4v16h-4z" fill="#008a54"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-header">
+                <span class="section-tagline">ABOUT PLASTIC USAGE</span>
+                <h2>Why Monitoring Plastic Usage Matters?</h2>
+                <p>Plastic pollution is a global problem that affects our environment, health and future. Monitoring plastic usage is the first step towards reducing its impact.</p>
+            </div>
+
+            <div class="about-details">
+                <!-- Left Details Grid -->
+                <div class="details-grid">
+                    <div class="detail-col">
+                        <div class="detail-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="#008a54">
+                              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                            </svg>
+                        </div>
+                        <h3>Environmental Impact</h3>
+                        <p>Plastic waste harms wildlife, soils and oceans. Reducing usage helps protect our planet.</p>
+                    </div>
+
+                    <div class="detail-col">
+                        <div class="detail-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#008a54"/>
+                                <path d="M14.5 9h-2l-1.5 4.5L9.5 6 7.5 12H4v2h4.5l2-6 1.5 7.5L13.5 11h3V9h-2z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <h3>Health Concerns</h3>
+                        <p>Microplastics enter our food and water, posing serious health risks to humans.</p>
+                    </div>
+
+                    <div class="detail-col">
+                        <div class="detail-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28">
+                              <path d="M4 20h16v2H4zM6 14h4v6H6z" fill="#a5d6a7"/>
+                              <path d="M14 10h4v10h-4z" fill="#4caf50"/>
+                              <path d="M10 4h4v16h-4z" fill="#2e7d32"/>
+                            </svg>
+                        </div>
+                        <h3>Track & Analyze</h3>
+                        <p>Our system helps track plastic usage patterns and identify areas for improvement.</p>
+                    </div>
+
+                    <div class="detail-col">
+                        <div class="detail-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="#008a54">
+                              <path d="M17 5.98c-3.14.36-5.8 2.37-6.9 5.37-1.12-2.9-3.76-4.9-6.9-5.26-1.57-.18-3.04.4-4.14 1.54C-.03 8.71-.35 10.23.36 11.85c1.62 3.65 4.35 6.74 7.64 8.79l3 1.88 3-1.88c3.29-2.05 6.02-5.14 7.64-8.79.7-1.62.38-3.14-.72-4.22-1.1-1.14-2.57-1.72-4.14-1.54L17 5.98z"/>
+                            </svg>
+                        </div>
+                        <h3>Sustainable Future</h3>
+                        <p>Smart monitoring leads to informed decisions and a cleaner, greener tomorrow.</p>
+                    </div>
+                </div>
+
+                <!-- Right Impact Card -->
+                <div class="impact-card">
+                    <div class="impact-img">
+                        <img src="images/eco_friendly_living.png" alt="Planet earth illustration" onerror="this.innerHTML='<svg viewBox=\'0 0 24 24\' width=\'80\' height=\'80\' fill=\'#008a54\'><path d=\'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z\'/></svg>'">
+                    </div>
+                    <div class="impact-text">
+                        <span class="impact-stat">8 Million</span>
+                        <span class="impact-desc">Tons of plastic enter oceans every year.</span>
+                        <span class="impact-cta">Let's reduce it together!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <div class="about-header">
+                <span class="section-tagline">OUR FEATURES</span>
+                <h2>Everything you need to go green</h2>
+                <p>Powerful tools designed specifically to help individuals and organizations track, monitor, and reduce their daily plastic consumption.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="#008a54">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                    </div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Get instant visual feedback on your plastic consumption trends with intuitive, real-time charts and graphs updated as you log.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="#008a54">
+                            <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                        </svg>
+                    </div>
+                    <h3>Goal Setting</h3>
+                    <p>Set daily, weekly, or monthly plastic reduction goals and let our system keep you accountable with gentle reminders and milestones.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="#008a54">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                    </div>
+                    <h3>Smart Suggestions</h3>
+                    <p>Receive personalized recommendations and reusable alternatives based entirely on the specific types of plastic items you log frequently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2>Ready to make a difference?</h2>
+            <p>Join thousands of other environmentally conscious individuals working towards a plastic-free future. Start monitoring your usage today.</p>
+            <a href="register" class="contact-btn">Create Free Account</a>
+        </div>
+    </section>
+
+    <!-- Bottom Banner Bar -->
+    <div class="bottom-banner">
+        <div class="banner-inner">
+            <div class="banner-message">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                    <path d="M17 5.98c-3.14.36-5.8 2.37-6.9 5.37-1.12-2.9-3.76-4.9-6.9-5.26-1.57-.18-3.04.4-4.14 1.54C-.03 8.71-.35 10.23.36 11.85c1.62 3.65 4.35 6.74 7.64 8.79l3 1.88 3-1.88c3.29-2.05 6.02-5.14 7.64-8.79.7-1.62.38-3.14-.72-4.22-1.1-1.14-2.57-1.72-4.14-1.54L17 5.98z"/>
+                </svg>
+                Small changes today, big differences tomorrow.
+            </div>
+            <a href="register" class="banner-btn">
+                Be a Part of the Solution
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

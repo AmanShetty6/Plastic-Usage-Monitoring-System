@@ -1,0 +1,48 @@
+﻿# Build output
+target/
+
+# Database files
+*.mv.db
+*.trace.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime and logs
+tomcat.*/
+work/
+scratch/
+*.log
+
+# IDE settings
+.vscode/
+.idea/
+
+# Nested duplicate project
+Plastic usage demoUI - FINAL - Copy/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SQL scripts pending security review
+*.sql
+
+# Compiled Java files
+*.class
+
+# Database test utilities
+src/main/java/com/plastic/test/
+src/test/
+
+# Temporary database diagnostic pages
+
+src/main/java/com/plastic/servlet/DatabaseDiagnosticServlet.java
+src/main/webapp/WEB-INF/views/database-viewer.jsp
+src/main/webapp/testdb.jsp
