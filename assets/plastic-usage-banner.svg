@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="360" viewBox="0 0 1440 360">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fff6"/><stop offset="1" stop-color="#dff4dc"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#69c84b"/><stop offset="1" stop-color="#087c3a"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#a6e58d" stop-opacity=".65"/><stop offset="1" stop-color="#a6e58d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1440" height="360" rx="28" fill="url(#bg)"/>
+<circle cx="1190" cy="175" r="245" fill="url(#glow)"/>
+<path d="M0 290 Q260 220 480 305 T950 280 T1440 250 V360 H0Z" fill="#c6edbd" opacity=".65"/>
+<g transform="translate(70 80)" fill="none" stroke="url(#green)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M85 0 145 105H25Z"/><path d="m85 34 31 55H54Z" fill="#e7f8e3" stroke="none"/>
+ <path d="M150 106c-4 38-29 58-67 58-2-35 20-57 67-58Z" fill="#74c957" stroke="none"/>
+ <path d="M83 163c-4-28-1-51 13-70" stroke="#087c3a" stroke-width="7"/>
+</g>
+<path d="M285 66v226" stroke="#78bd69" stroke-width="2" opacity=".7"/>
+<text x="340" y="135" fill="#116b36" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="800">PLASTIC USAGE</text>
+<text x="340" y="204" fill="#102b20" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="800">MONITORING SYSTEM</text>
+<text x="344" y="258" fill="#318348" font-family="Arial,Helvetica,sans-serif" font-size="27" letter-spacing="1">TRACK  •  ANALYZE  •  REDUCE  •  GO GREENER</text>
+<g transform="translate(1050 75)">
+ <circle cx="145" cy="110" r="103" fill="#b8e9a8" opacity=".55"/>
+ <path d="M80 163c-4-47 21-92 64-118 42 30 64 74 60 118-39 27-85 27-124 0Z" fill="url(#green)"/>
+ <path d="M144 162V71m0 45c-20-18-36-22-54-22m54 41c20-22 39-29 59-29" fill="none" stroke="#efffea" stroke-width="7" stroke-linecap="round"/>
+ <path d="M260 194h80v-91h-80z" fill="#2d9b50" opacity=".92"/><path d="M250 103h100l-10-20h-80z" fill="#176f3c"/>
+ <path d="M275 132h50m-50 25h50" stroke="#eaffdf" stroke-width="6" stroke-linecap="round"/>
+</g>
+<text x="1080" y="320" fill="#397b47" font-family="Arial,Helvetica,sans-serif" font-size="16" letter-spacing="3">A MORE SUSTAINABLE TOMORROW</text>
+</svg>
