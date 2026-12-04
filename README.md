@@ -1,282 +1,179 @@
-# Plastic Usage Monitoring System
+<div align="center">
 
-A comprehensive web-based system for tracking and monitoring plastic usage to promote environmental sustainability.
+  <img src="src/main/webapp/images/eco_pulse_hero.png" alt="Plastic Usage Monitoring System" width="100%" />
 
-## Project Overview
+  <h1>Plastic Usage Monitoring System</h1>
+  <p><strong>Measure your footprint. Make mindful choices. Build a cleaner tomorrow.</strong></p>
+  <p>A web application for recording plastic consumption, understanding usage patterns, and encouraging practical steps toward reducing everyday plastic waste.</p>
 
-The Plastic Usage Monitoring System is designed to help individuals and organizations track their daily plastic consumption, analyze usage patterns, and receive alerts when usage exceeds predefined limits. The system aims to create awareness about plastic usage and encourage environmentally responsible behavior.
+  <p>
+    <img src="https://img.shields.io/badge/Java-11-2F6B4F?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 11" />
+    <img src="https://img.shields.io/badge/Maven-Build-C49A54?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Maven" />
+    <img src="https://img.shields.io/badge/Apache_Tomcat-9-2F6B4F?style=for-the-badge&logo=apachetomcat&logoColor=white" alt="Tomcat 9" />
+    <img src="https://img.shields.io/badge/License-Not_specified-lightgrey?style=for-the-badge" alt="License not specified" />
+  </p>
+  <p><a href="https://github.com/AmanShetty6/Plastic-Usage-Monitoring-System">Repository</a> · <a href="https://github.com/AmanShetty6/Plastic-Usage-Monitoring-System/issues">Report an issue</a></p>
 
-## Features
+</div>
 
-### Core Modules
+---
 
-1. **User Module**
-   - User registration and login
-   - Secure password hashing with BCrypt
-   - Session management
-   - User profile management
+## The idea
 
-2. **Data Entry Module**
-   - Daily plastic usage logging
-   - Track bottles, covers, bags, and other plastic items
-   - Notes and descriptions
-   - Date-based usage tracking
+Plastic is part of everyday life, but its cumulative impact is easy to overlook. This project turns that invisible habit into something people can record, review, and improve.
 
-3. **Analytics Module**
-   - Daily, weekly, monthly statistics
-   - Usage trends and patterns
-   - Comparison reports
-   - Visual progress tracking
+The **Plastic Usage Monitoring System** provides a central place for users to log plastic items, monitor usage against personal limits, view reports, and receive alerts. It also includes an administrator workspace for managing users and system-level information.
 
-4. **Alert Module**
-   - Daily limit exceeded warnings
-   - Usage threshold alerts
-   - Weekly and monthly summaries
-   - Achievement notifications
+## What you can do
 
-5. **Database Module**
-   - MySQL database with JDBC connectivity
-   - Connection pooling with HikariCP
-   - Efficient data management
-   - Data integrity constraints
+<table>
+  <tr>
+    <td width="50%"><h3>01 · Track daily usage</h3>Record bottles, bags, covers, and other plastic items, with quantities, dates, and usage details.</td>
+    <td width="50%"><h3>02 · Understand patterns</h3>Review usage summaries, trends, and reports to see how consumption changes over time.</td>
+  </tr>
+  <tr>
+    <td width="50%"><h3>03 · Stay aware</h3>Receive alerts when usage reaches or exceeds configured thresholds and keep track of notifications.</td>
+    <td width="50%"><h3>04 · Manage the system</h3>Use administrator functions to manage users, plastic-item records, settings, and reports.</td>
+  </tr>
+  <tr>
+    <td width="50%"><h3>05 · Find ways to reduce</h3>View reduction suggestions and monitor progress toward more mindful usage.</td>
+    <td width="50%"><h3>06 · Keep records organised</h3>Store usage entries, item details, alerts, and related records in a structured database.</td>
+  </tr>
+</table>
 
-## Technology Stack
+## Built with
 
-- **Backend**: Java 11, Servlets, JSP
-- **Database**: MySQL 8.0
-- **Connectivity**: JDBC with HikariCP connection pooling
-- **Frontend**: HTML5, CSS3, JavaScript, JSTL
-- **Build Tool**: Maven
-- **Server**: Apache Tomcat 9+
-- **Security**: BCrypt password hashing
+| Layer | Technologies |
+|---|---|
+| Backend | Java 11, Java Servlets |
+| Web interface | JSP, HTML5, CSS3, JavaScript, JSTL |
+| Database access | JDBC, HikariCP |
+| Database engines | H2 (embedded fallback), MySQL connector |
+| Build | Apache Maven |
+| Runtime | Apache Tomcat 9 |
+| Supporting libraries | Gson, jBCrypt, SLF4J, Logback |
 
-## Project Structure
+## How the application is organised
 
+```text
+Browser
+   │
+   ▼
+JSP views + HTML / CSS / JavaScript
+   │
+   ▼
+Servlet controllers
+   │
+   ├── Authentication filters
+   │
+   ▼
+Service layer
+   │
+   ▼
+DAO layer
+   │
+   ▼
+HikariCP + JDBC
+   │
+   ▼
+H2 / MySQL database
 ```
+
+The codebase is organised by responsibility:
+
+```text
 src/
-â”œâ”€â”€ main/
-â”‚   â”œâ”€â”€ java/
-â”‚   â”‚   â””â”€â”€ com/plastic/
-â”‚   â”‚       â”œâ”€â”€ dao/           # Data Access Objects
-â”‚   â”‚       â”œâ”€â”€ model/         # Entity Classes
-â”‚   â”‚       â”œâ”€â”€ service/       # Business Logic
-â”‚   â”‚       â”œâ”€â”€ servlet/       # Web Controllers
-â”‚   â”‚       â”œâ”€â”€ filter/        # Security Filters
-â”‚   â”‚       â””â”€â”€ database/      # Database Configuration
-â”‚   â””â”€â”€ webapp/
-â”‚       â”œâ”€â”€ WEB-INF/
-â”‚       â”‚   â”œâ”€â”€ views/         # JSP Pages
-â”‚       â”‚   â””â”€â”€ web.xml       # Deployment Descriptor
-â”‚       â””â”€â”€ css/              # Stylesheets
-â””â”€â”€ test/                    # Unit Tests
+└── main/
+    ├── java/com/plastic/
+    │   ├── dao/          # Database operations
+    │   ├── database/     # Database connection and schema setup
+    │   ├── filter/       # Request and authentication filters
+    │   ├── listener/     # Application lifecycle
+    │   ├── model/        # Application data models
+    │   ├── service/      # Business logic
+    │   ├── servlet/      # HTTP request controllers
+    │   └── utils/        # Utility classes
+    └── webapp/
+        ├── WEB-INF/
+        │   └── views/    # JSP application pages
+        └── images/       # Application visual assets
 ```
 
-## Database Schema
+## Run it locally
 
-### Tables
+### Requirements
 
-1. **users** - User account information
-2. **plastic_usage** - Daily usage records
-3. **usage_alerts** - Alert notifications
-4. **user_settings** - User preferences
+- Java JDK 11 or later
+- Apache Maven
+- Windows for the included `.bat` launcher
+- A browser
 
-## Installation Guide
+### Option A — Quick start (Windows)
 
-### Prerequisites
+1. Clone the repository:
 
-- Java 11 or higher
-- Apache Tomcat 9.0 or higher
-- MySQL 8.0 or higher
-- Maven 3.6 or higher
-
-### Database Setup
-
-1. Create MySQL database:
-   ```sql
-   CREATE DATABASE plastic_usage_db;
-   ```
-
-2. Run the database schema:
    ```bash
-   mysql -u root -p plastic_usage_db < database_schema.sql
+   git clone https://github.com/AmanShetty6/Plastic-Usage-Monitoring-System.git
+   cd Plastic-Usage-Monitoring-System
    ```
 
-3. Update database connection in `DatabaseConnection.java`:
-   ```java
-   config.setJdbcUrl(System.getenv("PLASTIC_DB_URL"));
-   config.setUsername(System.getenv("PLASTIC_DB_USERNAME"));
-   config.setPassword(System.getenv("PLASTIC_DB_PASSWORD"));
+2. Run the launcher:
+
+   ```powershell
+   .\start-project.bat
    ```
 
-### Application Setup
+3. When the server is ready, open:
 
-1. Clone or download the project
-2. Navigate to project directory
-3. Build with Maven:
-   ```bash
-   mvn clean install
-   ```
+   **http://localhost:8082/plastic-usage-monitoring/**
 
-4. Deploy to Tomcat:
-   - Copy `target/plastic-usage-monitoring.war` to Tomcat webapps directory
-   - Or use IDE's Tomcat integration
+The launcher starts the application and opens the browser. The current local demo setup uses the embedded H2 fallback and initialises its schema through the application.
 
-5. Start Tomcat server
-6. Access application at: `http://localhost:8080/plastic-usage-monitoring/`
+### Option B — Build with Maven
 
-## Usage Instructions
-
-### For Users
-
-1. **Registration**
-   - Visit the registration page
-   - Fill in personal details
-   - Set daily plastic limit
-   - Create account
-
-2. **Login**
-   - Use registered credentials
-   - Access dashboard
-
-3. **Recording Usage**
-   - Navigate to "Record Usage"
-   - Enter plastic items used
-   - Add optional notes
-   - Save entry
-
-4. **Viewing Analytics**
-   - Dashboard shows current statistics
-   - View daily, weekly, monthly trends
-   - Monitor progress against limits
-
-### For Administrators
-
-- Monitor all user activities
-- Generate system reports
-- Manage user accounts
-- Configure alert thresholds
-
-## Default Users
-
-For testing purposes, the system includes sample users:
-
-- **Username**: admin, **Password**: password
-- **Username**: john_doe, **Password**: password
-- **Username**: jane_smith, **Password**: password
-
-## Configuration
-
-### Database Connection
-
-Update connection details in `src/main/java/com/plastic/database/DatabaseConnection.java`:
-
-```java
-config.setJdbcUrl(System.getenv("PLASTIC_DB_URL"));
-config.setUsername(System.getenv("PLASTIC_DB_USERNAME"));
-config.setPassword(System.getenv("PLASTIC_DB_PASSWORD"));
-```
-
-### Alert Thresholds
-
-Modify alert logic in `AlertService.java` to adjust:
-- Daily limit warnings (default: 80%)
-- Weekly summary schedule
-- Monthly report generation
-
-## Development
-
-### Building the Project
+From the project root:
 
 ```bash
-mvn clean compile
-mvn package
+mvn clean package
 ```
 
-### Running Tests
+The generated WAR file is:
 
-```bash
-mvn test
+```text
+target/plastic-usage-monitoring.war
 ```
 
-### Development Server
+Deploy the WAR to a compatible Tomcat 9 installation, start the server, and open the application using the context path:
 
-Use IDE's Tomcat integration or:
-```bash
-mvn tomcat7:run
+```text
+/plastic-usage-monitoring/
 ```
 
-## Features in Detail
+> **Database note:** The application contains database initialisation logic and JDBC support for H2 and MySQL. The local demo launcher is configured for the embedded H2 fallback. Configure and verify your own database connection before using a separate MySQL instance. Never commit database files, credentials, or local environment settings.
 
-### Dashboard
-- Real-time usage statistics
-- Progress bars for daily limits
-- Recent usage history
-- Unread alerts counter
+## Security-minded configuration
 
-### Usage Entry
-- Intuitive form design
-- Real-time total calculation
-- Date selection
-- Optional notes field
+- Password hashing is implemented with jBCrypt.
+- Authentication is handled through servlet sessions and filters.
+- Database access uses prepared statements in the shared database helper.
+- Database credentials are read from environment variables where configured.
+- Local database files, logs, build output, and local configuration are excluded from version control.
 
-### Analytics
-- Interactive charts and graphs
-- Trend analysis
-- Comparison reports
-- Export functionality
+Use your own credentials and a properly configured database for any deployment beyond a local demonstration. The sample application is an academic project, not a production security certification.
 
-### Alerts
-- Automatic limit checking
-- Email notifications (configurable)
-- Alert history
-- Achievement badges
+## Project status
 
-## Security Features
-
-- Password hashing with BCrypt
-- Session management
-- SQL injection prevention
-- Input validation
-- Authentication filters
-
-## Performance Optimizations
-
-- Database connection pooling
-- Efficient query design
-- Caching mechanisms
-- Optimized JSP rendering
-
-## Browser Compatibility
-
-- Chrome 80+
-- Firefox 75+
-- Safari 13+
-- Edge 80+
+This repository contains the current MCA project implementation. The Maven package build has been completed successfully in the development environment; automated tests were not run as part of that build.
 
 ## Contributing
 
-1. Fork the repository
-2. Create feature branch
-3. Make changes
-4. Add tests
-5. Submit pull request
+Suggestions and bug reports are welcome. Open an issue with clear steps to reproduce a problem or describe the improvement you would like to see.
 
-## License
+## A note on the goal
 
-This project is licensed under the MIT License.
+The point is not just to count plastic. It is to make everyday consumption visible enough that better choices become easier.
 
-## Support
-
-For issues and questions:
-- Check documentation
-- Review error logs
-- Contact development team
-
-## Future Enhancements
-
-- Mobile application
-- Advanced analytics
-- Social features
-- Integration with IoT devices
-- Machine learning predictions
-- Multi-language support
+<div align="center">
+  <strong>Small changes. Measurable habits. Less plastic.</strong>
+  <sub>Built as an academic project with sustainability in mind.</sub>
+</div>
